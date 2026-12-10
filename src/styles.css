@@ -78,24 +78,24 @@
 .dark {
   color-scheme: dark;
   --radius: 0.5rem;
-  --background: oklch(0.125 0 0);
+  --background: oklch(0.13 0.018 240);
   --foreground: oklch(0.97 0.002 260);
-  --card: oklch(0.185 0.003 260);
+  --card: oklch(0.19 0.025 240);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.67 0.19 258);
-  --primary-foreground: oklch(0.125 0 0);
-  --secondary: oklch(0.235 0.008 260);
+  --primary: oklch(0.78 0.15 205);
+  --primary-foreground: oklch(0.13 0.018 240);
+  --secondary: oklch(0.24 0.025 240);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.225 0.004 260);
-  --muted-foreground: oklch(0.735 0.01 260);
-  --accent: oklch(0.27 0.035 258);
+  --muted: oklch(0.23 0.02 240);
+  --muted-foreground: oklch(0.72 0.025 220);
+  --accent: oklch(0.28 0.07 205);
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.75 0.13 30);
   --destructive-foreground: var(--background);
-  --border: oklch(0.29 0.006 260);
-  --input: oklch(0.34 0.008 260);
+  --border: oklch(0.31 0.035 225);
+  --input: oklch(0.34 0.035 225);
   --ring: var(--primary);
   --chart-1: var(--primary);
   --chart-2: oklch(0.8 0.06 210);
@@ -221,4 +221,15 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* TrackFoundry cyan studio surface system */
+.sf-input {
+  background: linear-gradient(145deg, oklch(0.19 0.025 240), oklch(0.16 0.025 235));
+  border-color: oklch(0.38 0.055 210);
+}
+.sf-input:focus-visible {
+  border-color: oklch(0.78 0.15 205);
+  box-shadow: 0 0 0 3px oklch(0.78 0.15 205 / 18%);
 }
