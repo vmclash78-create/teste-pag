@@ -336,16 +336,16 @@ function Index() {
   };
 
   return (
-    <main className={`min-h-screen bg-background font-sans text-foreground ${previewTrack ? "pb-28" : ""}`}>
-      <header className="sf-fade border-b border-border/60">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 md:px-10">
+    <main className={`min-h-screen bg-[#050a10] font-sans text-foreground selection:bg-cyan-300 selection:text-slate-950 ${previewTrack ? "pb-28" : ""}`}>
+      <header className="sf-fade sticky top-0 z-40 border-b border-cyan-300/10 bg-[#070d15]/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-10">
           <a
             href="/"
             aria-label="TrackFoundry — início"
             className="flex min-w-0 items-center gap-3 rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <img src="/trackfoundry-mark.svg" alt="" className="h-9 w-9 shrink-0" />
-            <span className="font-display text-xl font-semibold">
+            <img src="/trackfoundry-mark.svg" alt="" className="h-10 w-10 shrink-0 drop-shadow-[0_0_14px_rgba(34,211,238,0.35)]" />
+            <span className="font-display text-xl font-bold tracking-tight">
               TrackFoundry
               <span className="mt-0.5 block font-sans text-[10px] font-normal text-muted-foreground">
                 A Source Foundry Product
@@ -358,32 +358,32 @@ function Index() {
           </span>
         </div>
       </header>
-      <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 md:px-10 md:pt-16">
-        <div className="sf-reveal mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+      <div className="mx-auto max-w-[1600px] px-4 pb-24 pt-7 md:px-8 md:pt-10">
+        <div className="sf-reveal relative mb-8 overflow-hidden rounded-[28px] border border-cyan-300/15 bg-[radial-gradient(ellipse_at_78%_35%,rgba(6,182,212,0.18),transparent_38%),linear-gradient(125deg,#0c1723,#08111b_55%,#07131b)] px-6 py-9 shadow-[0_20px_70px_rgba(0,0,0,0.28)] md:mb-10 md:px-10 md:py-12">
           <div className="min-w-0">
-            <h1 className="font-display text-[34px] font-bold leading-[1.12] min-[375px]:text-[40px] sm:text-6xl md:text-7xl">
-              TrackFoundry
+            <h1 className="font-display text-[38px] font-bold leading-[1.02] tracking-tight min-[375px]:text-5xl sm:text-6xl md:text-7xl">
+              Track<span className="text-cyan-300 drop-shadow-[0_0_24px_rgba(34,211,238,0.3)]">Foundry</span>
             </h1>
-            <p className="mt-3 font-display text-xl font-medium text-primary md:text-2xl">
+            <p className="mt-3 font-display text-xl font-semibold text-cyan-300 md:text-2xl">
               Prepare Your Sound.
             </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 md:text-base">
               Áudio e vídeo direto ao ponto. Seu repertório, do seu jeito.
             </p>
           </div>
-          <span className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Youtube className="h-4 w-4 text-primary" />
+          <span className="mt-7 flex items-center gap-2 text-xs text-slate-300">
+            <Youtube className="h-4 w-4 text-cyan-300" />
             YouTube · TikTok · Instagram
           </span>
         </div>
-        <nav aria-label="Ferramentas" className="mb-8 grid grid-cols-2 gap-2 border-b border-border pb-4 sm:flex">
+        <nav aria-label="Ferramentas" className="mb-7 flex flex-wrap gap-2 rounded-2xl border border-cyan-300/10 bg-[#0b1520] p-2 shadow-lg">
           <Button variant={direct ? "secondary" : "ghost"} aria-pressed={direct} className="h-auto min-h-11 whitespace-normal" onClick={() => void navigate({ search: (previous) => ({ ...previous, area: "direct" }) })}><Zap />Download direto</Button>
           <Button variant={!direct ? "secondary" : "ghost"} aria-pressed={!direct} className="h-auto min-h-11 whitespace-normal" onClick={() => void navigate({ search: (previous) => ({ ...previous, area: "repertoire" }) })}><HardDrive />Repertório e Pen Drive</Button>
         </nav>
         <div hidden={!direct}><DirectDownload /></div>
         <div hidden={direct}>
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
-          <section aria-label="Repertório" className="min-w-0">
+        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_390px] 2xl:gap-7">
+          <section aria-label="Repertório" className="min-w-0 rounded-3xl border border-cyan-300/10 bg-[#0a131e] p-4 shadow-[0_18px_55px_rgba(0,0,0,0.22)] md:p-6">
             <div className="mb-5 flex items-center justify-between gap-3">
               <h2 className="font-display text-2xl font-semibold">Repertório</h2>
               <Button
@@ -587,7 +587,7 @@ function Index() {
           <aside
             ref={sidebar}
             aria-label="Preparar e baixar"
-            className="min-w-0 border-t border-border pt-6 lg:sticky lg:top-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
+            className="min-w-0 rounded-3xl border border-cyan-300/10 bg-[#0a131e] p-5 shadow-[0_18px_55px_rgba(0,0,0,0.22)] lg:sticky lg:top-24 lg:p-6"
           >
             <h2 className="mb-6 font-display text-2xl font-semibold">Preparar e baixar</h2>
             <div className="mb-6 grid grid-cols-2 gap-2">
@@ -776,8 +776,8 @@ function Index() {
         </div>
         </div>
       </div>
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground md:px-10">
+      <footer className="border-t border-cyan-300/10 bg-[#070d15]">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-5 py-7 text-xs text-slate-400 md:px-10">
           <span>
             TrackFoundry <span className="mx-2 text-primary">/</span> Prepare Your Sound.
           </span>
